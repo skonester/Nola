@@ -26,7 +26,7 @@ so it does not create recurring rename/version conflicts when syncing upstream.
 
 This matches upstream's current platform coverage; Intel macOS, Windows ARM64,
 and additional Linux package formats are not included. Native runtime-library
-setup and packaging follow `../.github/workflows/release.yml`. Windows and macOS
+setup and packaging follow `../.github/workflows/nola-release.yml`. Windows and macOS
 builds are unsigned, as in upstream; signing/notarization is not configured.
 The workflow uses the automatic `GITHUB_TOKEN`; no personal token is needed.
 
@@ -36,8 +36,8 @@ branch pushes. Existing Nola tags are rejected to avoid replacing a release
 with binaries from a different commit. If publishing fails after creating a
 release, rerun only the failed release job to finish uploading its assets.
 
-Use **Nola Release** for this fork. The original **Release** workflow is retained
-for upstream syncing and still builds Magnolia when run.
+Use **Nola Release** for builds and releases from this repository. It builds
+Nola without pushing version-bump commits or creating a Magnolia release.
 
 ## Branding and local builds
 
@@ -89,11 +89,12 @@ mpv, and the VLC files are not included in their packages.
 
 ## Syncing Magnolia
 
-Merge upstream into the fork normally. Nola's tracked additions are isolated in
+Merge upstream into this repository normally. Nola's tracked additions are isolated in
 `../nola.json`, `docs/NOLA.md`, `../scripts/prepare_nola*.mjs`, and
 `../.github/workflows/nola-release.yml`. After syncing, run the checks above and
-review any upstream changes to `../.github/workflows/release.yml` for dependency,
-runtime-library, or packaging changes that also belong in the Nola workflow.
+review changes to [Magnolia's release workflow](https://github.com/magnolia-org/magnolia/blob/master/.github/workflows/release.yml)
+for dependency, runtime-library, or packaging changes that also belong in the
+Nola workflow.
 
 The preparation script fails before writing if a required source-text anchor
 has moved or changed. Update the affected anchor after reviewing the upstream
