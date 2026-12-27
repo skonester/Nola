@@ -40,11 +40,9 @@ async function main() {
     verifyArchive(readFileSync(archive));
     const extract = join(staging, "unpacked");
     mkdirSync(extract);
-    const escapedArchive = archive.replace(/'/g, "''");
-    const escapedExtract = extract.replace(/'/g, "''");
-    const result = spawnSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command",
-      `Expand-Archive -LiteralPath '${escapedArchive}' -DestinationPath '${escapedExtract}'`], { stdio: "inherit", windowsHide: true });
-    if (result.status !== 0) throw new Error("Could not extract the official VLC runtime archive");
+    const result = spawnSync("tar.exe", ["-xf", archive, "-C", extract], { stdio: "inherit", windowsHide: true });
+    if (result.error) throw new Error(`Could not start tar.exe to extract the official VLC runtime: ${result.error.message}`);
+    if (result.status !== 0) throw new Error(`Could not extract the official VLC runtime archive (tar exited with status ${result.status})`);
     const prepared = join(staging, "runtime");
     installRuntime(join(extract, `vlc-${VLC_RUNTIME.version}`), prepared);
     // Keep the previous runtime intact until the complete replacement validates.
