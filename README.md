@@ -2,9 +2,7 @@
 
 ![Nola logo, retained from Magnolia](src/media/magnolia.png)
 
-Nola is an experimental fork of [Magnolia](https://github.com/chwair/magnolia), a desktop media client. This fork is a place to try new features, explore changes, and gather feedback while keeping it practical to sync improvements from upstream.
-
-Features and behavior may change as experiments develop. Nola keeps Magnolia's original logos and artwork, with credit to the upstream project and its contributors.
+Nola is an experimental fork of [Magnolia](https://github.com/magnolia-org/magnolia), a desktop media client.
 
 ## Features
 
@@ -85,7 +83,7 @@ To create a production build:
 npm run tauri:build
 ```
 
-See [Nola builds and releases](NOLA.md) for release publishing, versioning, branding, and upstream-sync instructions.
+See [Nola builds and releases](docs/NOLA.md) for release publishing, versioning, branding, and upstream-sync instructions.
 
 ## Feedback and contributions
 
@@ -93,7 +91,7 @@ Use [GitHub Issues](https://github.com/skonester/Nola/issues) to report bugs or 
 
 ## Acknowledgments
 
-- [Magnolia](https://github.com/chwair/magnolia) and its contributors
+- [Magnolia](https://github.com/magnolia-org/magnolia) and its contributors
 - [TMDB](https://www.themoviedb.org/)
 - [Soia](https://github.com/FengZeng/soia)
 - [rqbit](https://github.com/ikatson/rqbit)
@@ -102,4 +100,8 @@ Use [GitHub Issues](https://github.com/skonester/Nola/issues) to report bugs or 
 
 ## License
 
-Nola retains the upstream license files and attribution. Magnolia is dual-licensed under MIT and GPL-3.0, and Nola includes the Soia components that require the GPL-3.0 license. See [LICENSE](LICENSE) for a summary, and [LICENSE-MIT](LICENSE-MIT) and [LICENSE-GPL](LICENSE-GPL) for the full terms.
+Nola, as a combined application, is licensed under GNU GPL-3.0-only. Nola uses
+the GPL-3.0 license for its Magnolia-derived code and includes Soia components
+licensed under GPL-3.0-only. See [LICENSE](LICENSE) for the full GPL-3.0 terms
+and [Third-party notices](docs/THIRD-PARTY-NOTICES.md) for attribution and
+retained upstream license texts.
